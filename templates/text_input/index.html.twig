@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Text input{% endblock %}
+
+{% block body %}
+    <div class="container py-4" style="max-width: 560px;">
+        <h1 class="h3 mb-3">Text input form</h1>
+
+        {% for msg in app.flashes('success') %}
+            <div class="alert alert-success">{{ msg }}</div>
+        {% endfor %}
+
+        {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
+        {{ form_row(form.text) }}
+        <button class="btn btn-primary">Send</button>
+        {{ form_end(form) }}
+
+        {% if value is not empty %}
+            <h2>Submitted Text:</h2>
+            <p id="escaped">{{ value }}</p>
+            <p id="raw">{{ value|raw }}</p>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
